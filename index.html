@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a">
+<title>REDZEOX — Website Collection</title>
+<style>
+:root{color-scheme:dark;--ink:#f8f6ff;--muted:#b9b3c9;--edge:rgba(255,255,255,.17);--glass:rgba(255,255,255,.075);--accent:#d8c6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#11101a;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(65px);opacity:.62}
+body:before{width:520px;height:520px;left:-190px;top:-230px;background:radial-gradient(circle,#9d7de7 0,rgba(119,91,190,.32) 44%,transparent 72%)}
+body:after{width:560px;height:560px;right:-220px;bottom:-280px;background:radial-gradient(circle,#b57fae 0,rgba(96,107,180,.24) 46%,transparent 72%)}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.025),transparent 45%,rgba(255,255,255,.035))}
+.shell{width:min(1160px,calc(100% - 36px));margin:auto;padding:35px 0 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:48px}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:750;letter-spacing:.2em}
+.mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.045));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 28px #0004}
+.top-note{font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.hero{margin-bottom:27px}
+.kicker{font-size:10px;letter-spacing:.25em;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,65px);letter-spacing:-.06em;line-height:1.02;font-weight:650;margin:12px 0}
+.hero p{max-width:580px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:18px;align-items:start}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.045));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 24px 70px rgba(0,0,0,.3);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);border-radius:24px}
+.preview{padding:14px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;padding:4px 5px 13px;gap:12px}
+.preview-name{font-size:14px;font-weight:650}
+.live{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#d9cbf4;white-space:nowrap}
+.live:before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:#9ce9c2;box-shadow:0 0 10px #9ce9c2}
+.screen{height:clamp(330px,48vw,540px);overflow:hidden;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:#08080d}
+iframe{width:100%;height:100%;border:0;display:block;background:#08080d}
+.actions{display:flex;gap:9px;flex-wrap:wrap;padding:13px 2px 1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.075);color:var(--ink);font-size:12px;font-weight:650;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.34);transform:translateY(-1px)}
+.btn.main{background:linear-gradient(135deg,rgba(186,156,255,.28),rgba(255,255,255,.09));border-color:rgba(216,198,255,.38)}
+.choices{padding:17px}
+.choices-head{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 13px}
+.choices-head strong{font-size:14px}.total{font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.choice{width:100%;display:flex;align-items:center;gap:12px;padding:12px;margin:0 0 9px;border-radius:15px;border:1px solid transparent;background:rgba(255,255,255,.04);color:var(--ink);text-align:left;cursor:pointer;transition:.2s}
+.choice:hover{background:rgba(255,255,255,.085)}
+.choice.active{background:linear-gradient(120deg,rgba(176,143,255,.17),rgba(255,255,255,.055));border-color:rgba(216,198,255,.38)}
+.art{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.14)}
+.copy{min-width:0;flex:1}.copy b{display:block;font-size:12px;margin-bottom:4px;font-weight:650}.copy small{display:block;color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{font-size:18px;color:#d4c4f2}
+.bottom{text-align:center;color:rgba(255,255,255,.4);font-size:10px;letter-spacing:.08em;padding-top:28px}
+@media(max-width:760px){.shell{padding-top:24px}.top{margin-bottom:34px}.layout{grid-template-columns:1fr}.screen{height:420px}}
+@media(max-width:420px){.shell{width:calc(100% - 22px)}.screen{height:350px}.preview{padding:10px}.btn{flex:1}}
+</style>
+</head>
+<body><div class="ambient"></div>
+<main class="shell">
+<header class="top"><div class="brand"><span class="mark">✧</span> REDZEOX</div><a class="btn main" href="./assets/code-studio.html">✎ Create Your Own</a></header>
+<section class="hero"><div class="kicker">A LITTLE WORLD OF CREATIONS</div><h1>Website Collection<span style="color:#d5bfff">.</span></h1><p>Four small creations, gathered in one place. Select a design to explore its live preview, or open Live Code Studio to build your own website.</p></section>
+<section class="layout">
+<div class="glass preview">
+<div class="preview-head"><div class="preview-name" id="previewName">Bouquet of Words</div><div class="live">Live preview</div></div>
+<div class="screen"><iframe id="sitePreview" title="Live website preview" src="./assets/words.html" loading="eager" allow="autoplay"></iframe></div>
+<div class="actions"><a class="btn main" id="openSite" href="./assets/words.html" target="_blank" rel="noopener">↗ Open Preview</a><a class="btn" id="downloadSite" href="./assets/bouquet-of-words.zip" download>↓ Download Website</a></div>
+</div>
+<aside class="glass choices"><div class="choices-head"><strong>Select a website</strong><span class="total">04 SITES</span></div>
+<button class="choice active" data-title="Bouquet of Words" data-src="./assets/words.html" data-download="./assets/bouquet-of-words.zip"><span class="art">🌷</span><span class="copy"><b>Bouquet of Words</b><small>bouquet of words · slovami.uz</small></span><span class="chev">›</span></button>
+<button class="choice" data-title="A Letter for You" data-src="./assets/letter.html" data-download="./assets/a-letter-for-you.zip"><span class="art">💌</span><span class="copy"><b>A Letter for You</b><small>a letter for you · slovami.uz</small></span><span class="chev">›</span></button>
+<button class="choice" data-title="He Coded Her Flowers" data-src="./assets/flowers.html" data-download="./assets/he-coded-her-flowers.zip"><span class="art">🌸</span><span class="copy"><b>He Coded Her Flowers</b><small>he coded her flowers · slovami.uz</small></span><span class="chev">›</span></button>
+<button class="choice" data-title="I'll Love You in 2027" data-src="./assets/knight.html" data-download="./assets/ill-love-you-in-2027.zip"><span class="art">⚔️</span><span class="copy"><b>I'll Love You in 2027</b><small>i'll love you in 2027 · slovami.uz</small></span><span class="chev">›</span></button>
+</aside></section>
+<div class="bottom">MADE WITH CARE · REDZEOX</div>
+</main>
+<script>
+const frame=document.getElementById('sitePreview');
+const name=document.getElementById('previewName');
+const openLink=document.getElementById('openSite');
+const downloadLink=document.getElementById('downloadSite');
+document.querySelectorAll('.choice').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('.choice').forEach(item=>item.classList.remove('active'));
+  button.classList.add('active');
+  const src=button.dataset.src;
+  frame.src=src;
+  name.textContent=button.dataset.title;
+  openLink.href=src;
+  downloadLink.href=button.dataset.download;
+}));
+</script>
+</body></html>
