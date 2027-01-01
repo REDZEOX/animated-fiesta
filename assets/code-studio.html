@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a"><title>REDZEOX — Live Code Studio</title>
+<style>
+:root{color-scheme:dark;--ink:#171923;--muted:#626775;--edge:rgba(255,255,255,.64);--purple:#655de9;--cyan:#83e9df;--pink:#f2b9db}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+ background:radial-gradient(ellipse at 13% 12%,#f5f6fa 0,transparent 38%),radial-gradient(ellipse at 85% 80%,#aeb5c0 0,transparent 42%),linear-gradient(135deg,#cbd0d8,#aeb5bf 48%,#d9dce2);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(65px);opacity:.72}
+body:before{width:380px;height:380px;left:5%;top:8%;background:radial-gradient(circle,#d9d7ff,transparent 70%)}
+body:after{width:430px;height:430px;right:3%;bottom:2%;background:radial-gradient(circle,#9ceee7,transparent 70%)}
+.shell{width:min(1440px,calc(100% - 34px));margin:24px auto 38px;padding:clamp(18px,3vw,34px);border:1px solid rgba(255,255,255,.75);border-radius:32px;
+ background:linear-gradient(145deg,rgba(255,255,255,.48),rgba(255,255,255,.16));backdrop-filter:blur(30px) saturate(155%);
+ box-shadow:inset 0 2px 2px rgba(255,255,255,.8),inset 0 -1px 2px rgba(255,255,255,.25),0 28px 60px rgba(40,47,61,.25),0 8px 18px rgba(40,47,61,.12)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:.2em;color:#252735}
+.mark{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a8fff3,#9b8af8 55%,#e8b8e4);border:1px solid #ffffffd9;color:white;font-size:20px;box-shadow:0 5px 16px #7669d766,inset 0 2px 3px #ffffffd9}
+a,.btn{color:inherit;text-decoration:none}
+.btn{border:1px solid rgba(255,255,255,.78);background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.24));padding:11px 16px;border-radius:16px;font:600 12px inherit;cursor:pointer;box-shadow:inset 0 1px 2px #fff,0 7px 15px #626b7b35;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 2px #fff,0 10px 20px #626b7b48}
+.hero{margin-bottom:22px}.kicker{font-size:10px;letter-spacing:.24em;color:#635bd2;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.055em;margin:9px 0;color:#191c28}
+.hero p{color:#59606e;font-size:13px;line-height:1.65;margin:0;max-width:680px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.editors{display:grid;grid-template-rows:repeat(3,minmax(150px,1fr));gap:13px}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.53),rgba(255,255,255,.17));border:1px solid rgba(255,255,255,.72);
+ box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -1px 2px rgba(255,255,255,.22),0 14px 25px rgba(56,65,81,.14);
+ backdrop-filter:blur(24px) saturate(155%);border-radius:22px}
+.pane{padding:13px;min-height:160px;display:flex;flex-direction:column}
+.pane-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 11px;font-size:12px;font-weight:800;color:#292b39}
+.pane-head small{font-size:10px;color:#747987;font-weight:600}
+textarea{width:100%;min-height:125px;flex:1;resize:vertical;border:1px solid rgba(255,255,255,.72);border-radius:14px;
+ background:linear-gradient(145deg,rgba(250,251,255,.86),rgba(224,228,238,.7));color:#333749;padding:13px;
+ font:12px/1.58 ui-monospace,SFMono-Regular,Consolas,monospace;outline:none;tab-size:2;
+ box-shadow:inset 0 2px 7px rgba(76,83,101,.11),0 1px 0 #fff}
+textarea:focus{border-color:#8d83ef;box-shadow:0 0 0 3px #8e83ef24,inset 0 2px 7px #4c53651c}
+.preview{padding:13px;display:flex;flex-direction:column;min-height:650px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;padding:3px 4px 12px;gap:10px}
+.preview-head strong{font-size:13px;color:#292b39}
+.live{font-size:10px;color:#258c7e;letter-spacing:.12em;font-weight:800}
+.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#66d9c6;margin:0 7px 1px 0;box-shadow:0 0 10px #5ce8d5}
+.screen{flex:1;min-height:500px;border-radius:15px;overflow:hidden;border:1px solid rgba(255,255,255,.8);background:white;
+ box-shadow:0 9px 20px rgba(55,62,78,.18),inset 0 1px 2px white}
+iframe{width:100%;height:100%;min-height:500px;border:0;background:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:13px}
+.primary{color:white;background:linear-gradient(135deg,#7169f0,#8174e9 55%,#a28ae9);border:1px solid rgba(255,255,255,.8);
+ box-shadow:inset 0 1px 2px #ffffffa6,0 9px 18px #655de95c}
+.primary:hover{box-shadow:inset 0 1px 2px #ffffffa6,0 12px 22px #655de97a}
+.note{color:#626a78;font-size:10px;line-height:1.55;margin:14px 2px 0}
+@media(max-width:850px){.shell{margin:12px auto 24px}.workspace{grid-template-columns:1fr}.editors{grid-template-rows:repeat(3,minmax(180px,auto))}.preview{min-height:560px}.screen,iframe{min-height:440px}}
+@media(max-width:480px){.shell{width:calc(100% - 16px);padding:16px;border-radius:24px}.top{margin-bottom:22px}.preview{min-height:490px}.screen,iframe{min-height:370px}.actions .btn{flex:1}}
+</style></head>
+<body><main class="shell">
+<header class="top"><div class="brand"><span class="mark">✧</span> REDZEOX</div><a class="btn" href="./index.html">← Collection</a></header>
+<section class="hero"><div class="kicker">CREATE · EXPERIMENT · PREVIEW</div><h1>Live Code Studio<span style="color:#d5bfff">.</span></h1><p>Write HTML, CSS and JavaScript in separate editors. Your page runs live in the preview. Download the exact result as one HTML file.</p></section>
+<section class="workspace">
+<div class="editors">
+<div class="glass pane"><div class="pane-head"><span>HTML</span><small>Structure</small></div><textarea id="htmlCode" spellcheck="false"><main class="card">
+  <div class="tag">A LITTLE MAGIC</div>
+  <h1>Hello, world ✨</h1>
+  <p>Your creation starts here. Edit the HTML, CSS and JavaScript.</p>
+  <button id="helloBtn">Click me</button>
+  <p id="message"></p>
+</main></textarea></div>
+<div class="glass pane"><div class="pane-head"><span>CSS</span><small>Style</small></div><textarea id="cssCode" spellcheck="false">* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  font-family: system-ui, sans-serif; color: #29213d;
+  background: radial-gradient(circle at top left, #f7d8ed, transparent 45%), #e9e6ff;
+}
+.card {
+  width: min(90%, 440px); padding: 38px; text-align: center;
+  border: 1px solid #ffffffb8; border-radius: 26px;
+  background: #ffffffa8; box-shadow: 0 24px 70px #5c47752b;
+}
+.tag { font-size: 11px; letter-spacing: .2em; color: #8c68b5; }
+h1 { font-size: 38px; margin: 14px 0; }
+p { line-height: 1.7; color: #665c73; }
+button { border: 0; border-radius: 12px; padding: 12px 20px; color: white; background: #7957a8; cursor: pointer; }</textarea></div>
+<div class="glass pane"><div class="pane-head"><span>JavaScript</span><small>Interaction</small></div><textarea id="jsCode" spellcheck="false">document.getElementById('helloBtn').addEventListener('click', () => {
+  document.getElementById('message').textContent = 'You made this happen. ✨';
+});</textarea></div>
+</div>
+<div class="glass preview">
+<div class="preview-head"><strong>Live Preview</strong><span class="live">RUNNING</span></div>
+<div class="screen"><iframe id="result" title="Live website preview" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+<div class="actions"><button class="btn primary" id="downloadBtn">↓ Download as HTML</button><button class="btn" id="refreshBtn">↻ Run preview</button></div>
+<div class="note">The downloaded file combines your current HTML, CSS and JavaScript into one standalone .html file. External assets or libraries must still be available online or added separately.</div>
+</div>
+</section></main>
+<script>
+const html=document.getElementById('htmlCode'),css=document.getElementById('cssCode'),js=document.getElementById('jsCode'),frame=document.getElementById('result');
+function buildDocument(){return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<style>\n'+css.value+'\n</style>\n</head>\n<body>\n'+html.value+'\n<script>\n'+js.value.replace(/<\/script/gi,'<\\/script')+'\n<\\/script>\n</body>\n</html>'}
+function run(){frame.srcdoc=buildDocument()}
+[html,css,js].forEach(el=>el.addEventListener('input',run));
+document.getElementById('refreshBtn').addEventListener('click',run);
+document.getElementById('downloadBtn').addEventListener('click',()=>{
+ const blob=new Blob([buildDocument()],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='my-website.html';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+run();
+</script></body></html>
